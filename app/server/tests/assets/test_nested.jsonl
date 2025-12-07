@@ -1,0 +1,3 @@
+{"id": 1, "user": {"name": "John Doe", "email": "john@example.com", "address": {"city": "NYC", "zip": "10001"}}, "tags": ["vip", "early-adopter"]}
+{"id": 2, "user": {"name": "Jane Smith", "email": "jane@example.com", "address": {"city": "LA", "zip": "90001"}}, "tags": ["new"]}
+{"id": 3, "user": {"name": "Bob Johnson", "email": "bob@example.com"}, "tags": ["standard", "verified", "active"]}

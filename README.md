@@ -5,7 +5,7 @@ A web application that converts natural language queries to SQL using AI, built 
 ## Features
 
 - 🗣️ Natural language to SQL conversion using OpenAI or Anthropic
-- 📁 Drag-and-drop file upload (.csv and .json)
+- 📁 Drag-and-drop file upload (.csv, .json, and .jsonl)
 - 📊 Interactive table results display
 - 🔒 SQL injection protection
 - ⚡ Fast development with Vite and uv
@@ -59,6 +59,7 @@ Use the provided script to start both services:
 Press `Ctrl+C` to stop both services.
 
 The script will:
+
 - Check that `.env` exists in `app/server/`
 - Start the backend on http://localhost:8000
 - Start the frontend on http://localhost:5173
@@ -67,6 +68,7 @@ The script will:
 ## Manual Start (Alternative)
 
 ### Backend
+
 ```bash
 cd app/server
 # .env is loaded automatically by python-dotenv
@@ -74,6 +76,7 @@ uv run python server.py
 ```
 
 ### Frontend
+
 ```bash
 cd app/client
 npm run dev
@@ -83,7 +86,7 @@ npm run dev
 
 1. **Upload Data**: Click "Upload Data" to open the modal
    - Use sample data buttons for quick testing
-   - Or drag and drop your own .csv or .json files
+   - Or drag and drop your own .csv, .json, or .jsonl files
    - Uploading a file with the same name will overwrite the existing table
 2. **Query Your Data**: Type a natural language query like "Show me all users who signed up last week"
    - Press `Cmd+Enter` (Mac) or `Ctrl+Enter` (Windows/Linux) to run the query
@@ -93,6 +96,7 @@ npm run dev
 ## Development
 
 ### Backend Commands
+
 ```bash
 cd app/server
 uv run python server.py      # Start server with hot reload
@@ -103,6 +107,7 @@ uv sync --all-extras        # Sync all extras
 ```
 
 ### Frontend Commands
+
 ```bash
 cd app/client
 npm run dev                 # Start dev server
@@ -135,7 +140,7 @@ npm run preview            # Preview production build
 
 ## API Endpoints
 
-- `POST /api/upload` - Upload CSV/JSON file
+- `POST /api/upload` - Upload CSV/JSON/JSONL file
 - `POST /api/query` - Process natural language query
 - `GET /api/schema` - Get database schema
 - `POST /api/insights` - Generate column insights
@@ -148,18 +153,21 @@ npm run preview            # Preview production build
 The application implements comprehensive SQL injection protection through multiple layers:
 
 1. **Centralized Security Module** (`core/sql_security.py`):
+
    - Identifier validation for table and column names
    - Safe query execution with parameterized queries
    - Proper escaping for identifiers using SQLite's square bracket notation
    - Dangerous operation detection and blocking
 
 2. **Input Validation**:
+
    - All table and column names are validated against a whitelist pattern
    - SQL keywords cannot be used as identifiers
    - File names are sanitized before creating tables
    - User queries are validated for dangerous operations
 
 3. **Query Execution Safety**:
+
    - Parameterized queries used wherever possible
    - Identifiers (table/column names) are properly escaped
    - Multiple statement execution is blocked
@@ -174,6 +182,7 @@ The application implements comprehensive SQL injection protection through multip
 ### Security Best Practices for Development
 
 When adding new SQL functionality:
+
 1. Always use the `sql_security` module functions
 2. Never concatenate user input directly into SQL strings
 3. Use `execute_query_safely()` for all database operations
@@ -183,29 +192,32 @@ When adding new SQL functionality:
 ### Testing Security
 
 Run the comprehensive security tests:
+
 ```bash
 cd app/server
 uv run pytest tests/test_sql_injection.py -v
 ```
 
-
 ### Additional Security Features
 
 - CORS configured for local development only
-- File upload validation (CSV and JSON only)
+- File upload validation (CSV, JSON, and JSONL only)
 - Comprehensive error logging without exposing sensitive data
 - Database operations are isolated with proper connection handling
 
 ## Troubleshooting
 
 **Backend won't start:**
+
 - Check Python version: `python --version` (requires 3.12+)
 - Verify API keys are set: `echo $OPENAI_API_KEY`
 
 **Frontend errors:**
+
 - Clear node_modules: `rm -rf node_modules && npm install`
 - Check Node version: `node --version` (requires 18+)
 
 **CORS issues:**
+
 - Ensure backend is running on port 8000
 - Check vite.config.ts proxy settings
